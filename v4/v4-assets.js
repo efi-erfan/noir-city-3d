@@ -446,8 +446,12 @@
         shader.uniforms.uPaintMask = { value: maskTexture };
         shader.uniforms.uPaintTint = { value: new THREE.Vector3(tintRGB[0], tintRGB[1], tintRGB[2]) };
         shader.fragmentShader = shader.fragmentShader.replace(
+          '#include <common>',
+          '#include <common>\n uniform sampler2D uPaintMask;\n uniform vec3 uPaintTint;'
+        );
+        shader.fragmentShader = shader.fragmentShader.replace(
           '#include <map_fragment>',
-          '#include <map_fragment>\n uniform sampler2D uPaintMask;\n uniform vec3 uPaintTint;\n float noirPm = smoothstep(0.30, 0.70, texture2D(uPaintMask, vUv).r);\n diffuseColor.rgb *= mix(vec3(1.0), uPaintTint, noirPm);'
+          '#include <map_fragment>\n float noirPm = smoothstep(0.30, 0.70, texture2D(uPaintMask, vUv).r);\n diffuseColor.rgb *= mix(vec3(1.0), uPaintTint, noirPm);'
         );
       };
       material.customProgramCacheKey = function () { return 'noirPaintMask'; };
@@ -476,8 +480,8 @@
   function addCarLights(grp, cfg) {
     if (!grp || !hasTHREE()) return;
     try {
-      var headCol = new THREE.Color(2.3, 1.65, 0.95);
-      var tailCol = new THREE.Color(2.2, 0.15, 0.08);
+      var headCol = new THREE.Color(1.55, 1.15, 0.72);
+      var tailCol = new THREE.Color(1.6, 0.12, 0.07);
       var hx = cfg.headX, tx = cfg.tailX;
       var hy = cfg.headY, hz = cfg.headZ;
       var ty = cfg.tailY, tz = cfg.tailZ;
@@ -598,8 +602,7 @@
           if (nm === 'red_paint') {
             if (mat.color && mat.color.isColor) {
               if (taxi) mat.color.setRGB(1.30, 0.72, 0.08);
-              else if (tintRGB) mat.color.setRGB(tintRGB[0] * 0.55, tintRGB[1] * 0.55, tintRGB[2] * 0.55);
-              else mat.color.setRGB(0.55, 0.06, 0.07);
+              else mat.color.setRGB(0.42, 0.035, 0.04);
             }
             mat.roughness = 0.35; mat.metalness = 0.15; mat.envMapIntensity = 0.9;
             return;

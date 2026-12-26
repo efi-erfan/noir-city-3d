@@ -113,7 +113,7 @@
 <script src="vendor/UnrealBloomPass.js"></script>
 <script src="vendor/GammaCorrectionShader.js"></script>
 <script src="vendor/GLTFLoader.js"></script>
-<script src="v4-assets.js?v=2"></script>
+<script src="v4-assets.js?v=3"></script>
 
 <script>
 (function(){
@@ -2396,8 +2396,8 @@ var carHeadPos = new Float32Array(movingCars.length * 2 * 3);
 for (var chp = 0; chp < carHeadPos.length; chp += 3) carHeadPos[chp + 1] = -100;
 carHeadGeoPts.setAttribute('position', new THREE.BufferAttribute(carHeadPos, 3));
 var carHeadPts = new THREE.Points(carHeadGeoPts, new THREE.PointsMaterial({
-  map: haloTex, color: 0xffe4b4, size: 0.40, sizeAttenuation: true,
-  transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false, fog: false
+  map: haloTex, color: 0xffe4b4, size: 0.26, sizeAttenuation: true,
+  transparent: true, opacity: 0.10, blending: THREE.AdditiveBlending, depthWrite: false, fog: false
 }));
 carHeadPts.frustumCulled = false;
 scene.add(carHeadPts);
@@ -2407,8 +2407,8 @@ var carTailPos = new Float32Array(movingCars.length * 2 * 3);
 for (var ctp = 0; ctp < carTailPos.length; ctp += 3) carTailPos[ctp + 1] = -100;
 carTailGeoPts.setAttribute('position', new THREE.BufferAttribute(carTailPos, 3));
 var carTailPts = new THREE.Points(carTailGeoPts, new THREE.PointsMaterial({
-  map: haloTex, color: 0xff2a1a, size: 0.5, sizeAttenuation: true,
-  transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, depthWrite: false, fog: false
+  map: haloTex, color: 0xff2a1a, size: 0.42, sizeAttenuation: true,
+  transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false, fog: false
 }));
 carTailPts.frustumCulled = false;
 scene.add(carTailPts);
