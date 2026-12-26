@@ -116,6 +116,11 @@
 var THREE = window.THREE;
 if (!THREE) return;
 
+/* lightweight error collector (for QA / __noir.state) */
+window.__noirErrs = [];
+window.addEventListener('error', function(e){ window.__noirErrs.push(String((e && (e.message || e.error)) || e)); });
+window.addEventListener('unhandledrejection', function(e){ window.__noirErrs.push('rejection: ' + String(e && e.reason)); });
+
 /* ============================================================
    UTILITIES
    ============================================================ */
@@ -162,7 +167,7 @@ renderer.setPixelRatio(currentPixelRatio);
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.outputEncoding = THREE.sRGBEncoding;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+renderer.toneMappingExposure = 1.0;
 renderer.shadowMap.enabled = false;
 renderer.info.autoReset = false;
 
@@ -191,7 +196,7 @@ var composer = new THREE.EffectComposer(renderer, rt);
 composer.setPixelRatio(renderer.getPixelRatio());
 composer.setSize(window.innerWidth, window.innerHeight);
 composer.addPass(new THREE.RenderPass(scene, camera));
-var bloomPass = new THREE.UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.80, 0.65, 0.72);
+var bloomPass = new THREE.UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.70, 0.60, 0.80);
 composer.addPass(bloomPass);
 var gammaPass = new THREE.ShaderPass(THREE.GammaCorrectionShader);
 gammaPass.renderToScreen = true;
@@ -508,14 +513,14 @@ function makeAsphaltMat(rx, ry){
     aoMapIntensity: 0.85,
     roughness: 1.0,
     metalness: 0.0,
-    color: 0x8fa2aa,
-    envMapIntensity: 1.9
+    color: 0x7c8d94,
+    envMapIntensity: 1.15
   });
 }
 
-var matAsphaltBlvd = makeAsphaltMat(20 / 5.5, 180 / 5.5);
-var matAsphaltCross = makeAsphaltMat(176 / 5.5, 10 / 5.5);
-var matAsphaltAlley = makeAsphaltMat(6 / 5.5, 176 / 5.5);
+var matAsphaltBlvd = makeAsphaltMat(20 / 13.5, 180 / 13.5);
+var matAsphaltCross = makeAsphaltMat(176 / 13.5, 10 / 13.5);
+var matAsphaltAlley = makeAsphaltMat(6 / 13.5, 176 / 13.5);
 
 var matSidewalk = new THREE.MeshStandardMaterial({
   map: T.stoneColor,
@@ -526,8 +531,8 @@ var matSidewalk = new THREE.MeshStandardMaterial({
   aoMapIntensity: 0.8,
   roughness: 1.0,
   metalness: 0.0,
-  color: 0x8a9696,
-  envMapIntensity: 1.0
+  color: 0x74807f,
+  envMapIntensity: 0.9
 });
 
 var matBrick = new THREE.MeshStandardMaterial({
@@ -779,8 +784,8 @@ buildInstanced(curbGeo, matStoneOld, [
 
 /* tram rails */
 var railMat = new THREE.MeshStandardMaterial({
-  color: 0xc8d8dc, metalness: 1.0, roughness: 0.18,
-  emissive: 0x22343a, emissiveIntensity: 0.45, envMapIntensity: 2.0
+  color: 0x66787c, metalness: 0.9, roughness: 0.3,
+  emissive: 0x0c1417, emissiveIntensity: 0.25, envMapIntensity: 1.0
 });
 var railGeo = new THREE.BoxGeometry(0.07, 0.04, 180);
 var railList = [];
@@ -1199,7 +1204,7 @@ function makeArchRingGeo(outerW, outerH, outerSpring, innerW, innerH, innerSprin
     stringList.push({ x: sx, y: 29.5, z: 5, sx: 6.0, sy: 0.32, sz: 6.5 });
     stringList.push({ x: sx, y: 34.5, z: 5, sx: 6.0, sy: 0.32, sz: 6.5 });
   }
-  buildInstanced(unitBox, matCathDark, stringList).parent && g.add(buildInstanced(unitBox, matCathDark, stringList));
+  /* (stray scene-level string-course duplicate removed; built directly in cathedral group below) */
   /* The line above intentionally keeps a single instanced mesh in the scene; remove accidental duplicate. */
   /* Rebuild string courses directly into cathedral group instead. */
   var stringGeo = new THREE.BoxGeometry(1, 1, 1);
@@ -1290,7 +1295,7 @@ function makeArchRingGeo(outerW, outerH, outerSpring, innerW, innerH, innerSprin
     }
   }
   var buttressGeo = makeBoxGeoUV(1, 1, 1, 1 / 3.5, 1 / 3.5);
-  buildInstanced(buttressGeo, matCathStone, buttressList).parent && g.add(buildInstanced(buttressGeo, matCathStone, buttressList));
+  /* (stray scene-level buttress duplicate removed; built directly in cathedral group below) */
   /* Rebuild buttresses directly in group to avoid scene-level duplicates. */
   var buttressIM = new THREE.InstancedMesh(buttressGeo, matCathStone, buttressList.length);
   for (var bti = 0; bti < buttressList.length; bti++) {
@@ -1683,8 +1688,8 @@ train.position.set(-20, 0, VZ);
 scene.add(train);
 
 var trainBodyMat = new THREE.MeshStandardMaterial({
-  color: 0x17332c, metalness: 0.65, roughness: 0.38,
-  emissive: 0x0a1a16, emissiveIntensity: 0.45, envMapIntensity: 1.0
+  color: 0x16221d, metalness: 0.35, roughness: 0.55,
+  emissive: 0x060f0c, emissiveIntensity: 0.25, envMapIntensity: 0.35
 });
 var trainRoofMat = new THREE.MeshStandardMaterial({
   color: 0x101c1a, metalness: 0.5, roughness: 0.5,
@@ -1717,11 +1722,11 @@ var trainUnderMat = new THREE.MeshStandardMaterial({ color: 0x0a0f10, roughness:
   var col = new THREE.Color();
   var paneIdx = 0;
   var paneColors = [
-    [1.8, 1.25, 0.72],
-    [1.6, 1.05, 0.55],
-    [2.0, 1.5, 0.95],
-    [1.5, 0.95, 0.5],
-    [1.7, 1.15, 0.65]
+    [1.02, 0.66, 0.30],
+    [0.90, 0.54, 0.22],
+    [1.06, 0.76, 0.40],
+    [0.80, 0.48, 0.20],
+    [0.96, 0.60, 0.28]
   ];
   for (var c = 0; c < 3; c++) {
     var cx = carXs[c];
@@ -2783,7 +2788,7 @@ var RIPPLE_COUNT = 28;
 var rippleGeo = new THREE.RingGeometry(0.72, 0.86, 28);
 rippleGeo.rotateX(-Math.PI / 2);
 var rippleMat = new THREE.MeshBasicMaterial({
-  color: 0xffffff, transparent: true, opacity: 0.42,
+  color: 0xffffff, transparent: true, opacity: 0.30,
   blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
 });
 var rippleMesh = new THREE.InstancedMesh(rippleGeo, rippleMat, RIPPLE_COUNT);
@@ -3425,14 +3430,14 @@ function updateRipples(dt){
         continue;
       }
       var t = 1 - rr.life / rr.max;
-      var s = 0.35 + t * 2.6;
+      var s = 0.22 + t * 1.15;
       dummy.position.set(rr.x, 0.04, rr.z);
       dummy.rotation.set(0, 0, 0);
       dummy.scale.set(s, 1, s);
       dummy.updateMatrix();
       rippleMesh.setMatrixAt(j, dummy.matrix);
       var fade = (1 - t) * 0.9;
-      rippleCol.setRGB(0.55 * fade, 0.8 * fade, 0.9 * fade);
+      rippleCol.setRGB(0.34 * fade, 0.50 * fade, 0.56 * fade);
       rippleMesh.setColorAt(j, rippleCol);
     }
   }
@@ -3529,7 +3534,9 @@ function state(){
     programs: renderer.info.programs ? renderer.info.programs.length : 0,
     texturesLoaded: texturesLoaded,
     modelsLoaded: modelsLoaded,
+    errors: (window.__noirErrs || []).length,
     bloom: true,
+    bloomParams: { strength: bloomPass.strength, radius: bloomPass.radius, threshold: bloomPass.threshold },
     colliders: colliders.length,
     trainX: Math.round(trainX * 10) / 10,
     started: started
