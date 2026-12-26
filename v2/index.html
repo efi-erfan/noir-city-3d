@@ -624,10 +624,10 @@ var matGlass = new THREE.MeshStandardMaterial({
 var matUnder = new THREE.MeshStandardMaterial({ color: 0x050708, roughness: 0.9, metalness: 0.2 });
 
 var matChrome = new THREE.MeshStandardMaterial({
-  color: 0xd8e0e4, metalness: 1.0, roughness: 0.15, envMapIntensity: 1.8
+  color: 0x8e9a9e, metalness: 0.9, roughness: 0.3, envMapIntensity: 0.8
 });
 var matCarGlass = new THREE.MeshStandardMaterial({
-  color: 0x07141a, roughness: 0.08, metalness: 0.6, envMapIntensity: 1.4
+  color: 0x07141a, roughness: 0.12, metalness: 0.6, envMapIntensity: 0.7
 });
 var matTire = new THREE.MeshStandardMaterial({ color: 0x050607, roughness: 0.9, metalness: 0.1 });
 var matHeadlight = new THREE.MeshBasicMaterial({ color: 0xeedbb2 });
@@ -2561,7 +2561,7 @@ function getCarPaint(hex){
   var k = String(hex);
   if (!carPaintCache[k]) {
     carPaintCache[k] = new THREE.MeshStandardMaterial({
-      color: hex, metalness: 0.55, roughness: 0.28, envMapIntensity: 1.5
+      color: hex, metalness: 0.4, roughness: 0.42, envMapIntensity: 0.75
     });
   }
   return carPaintCache[k];
