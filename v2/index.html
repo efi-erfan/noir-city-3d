@@ -514,7 +514,7 @@ function makeAsphaltMat(rx, ry){
     roughness: 1.0,
     metalness: 0.0,
     color: 0x7c8d94,
-    envMapIntensity: 1.15
+    envMapIntensity: 1.35
   });
 }
 
@@ -630,7 +630,7 @@ var matCarGlass = new THREE.MeshStandardMaterial({
   color: 0x07141a, roughness: 0.08, metalness: 0.6, envMapIntensity: 1.4
 });
 var matTire = new THREE.MeshStandardMaterial({ color: 0x050607, roughness: 0.9, metalness: 0.1 });
-var matHeadlight = new THREE.MeshBasicMaterial({ color: 0xfff2d0 });
+var matHeadlight = new THREE.MeshBasicMaterial({ color: 0xeedbb2 });
 var matTail = new THREE.MeshBasicMaterial({ color: 0xff2a1a });
 
 var matWarmPane = new THREE.MeshStandardMaterial({
@@ -795,8 +795,8 @@ buildInstanced(railGeo, railMat, railList);
 
 /* crosswalk stripes */
 var stripeMat = new THREE.MeshStandardMaterial({
-  color: 0xb8c4c0, roughness: 0.65, metalness: 0.1,
-  transparent: true, opacity: 0.5, depthWrite: false
+  color: 0x8a9692, roughness: 0.65, metalness: 0.1,
+  transparent: true, opacity: 0.42, depthWrite: false
 });
 var stripeGeo = new THREE.PlaneGeometry(0.55, 3.0);
 var stripeList = [];
@@ -983,9 +983,9 @@ for (var xbi = 0; xbi < xBands.length; xbi++) {
               windowFrames.push({ x: faceX + out * 0.06, y: wy, z: wz, sx: 0.12, sy: winH + 0.28, sz: winW + 0.28 });
               windowSills.push({ x: faceX + out * 0.14, y: wy - winH / 2 - 0.12, z: wz, sx: 0.24, sy: 0.14, sz: winW + 0.42 });
               windowLintels.push({ x: faceX + out * 0.14, y: wy + winH / 2 + 0.14, z: wz, sx: 0.24, sy: 0.16, sz: winW + 0.38 });
-              windowMullions.push({ x: faceX + out * 0.10, y: wy, z: wz, sx: 0.06, sy: winH, sz: 0.06 });
+              windowMullions.push({ x: faceX + out * 0.16, y: wy, z: wz, sx: 0.06, sy: winH, sz: 0.06 });
 
-              var paneObj = { x: faceX + out * 0.02, y: wy, z: wz, sx: 0.05, sy: winH, sz: winW };
+              var paneObj = { x: faceX + out * 0.132, y: wy, z: wz, sx: 0.05, sy: winH, sz: winW };
               if (kind === 0) warmPanes.push(paneObj);
               else if (kind === 1) coolPanes.push(paneObj);
               else darkPanes.push(paneObj);
@@ -1688,8 +1688,8 @@ train.position.set(-20, 0, VZ);
 scene.add(train);
 
 var trainBodyMat = new THREE.MeshStandardMaterial({
-  color: 0x16221d, metalness: 0.35, roughness: 0.55,
-  emissive: 0x060f0c, emissiveIntensity: 0.25, envMapIntensity: 0.35
+  color: 0x0d1714, metalness: 0.25, roughness: 0.68,
+  emissive: 0x050c0a, emissiveIntensity: 0.2, envMapIntensity: 0.18
 });
 var trainRoofMat = new THREE.MeshStandardMaterial({
   color: 0x101c1a, metalness: 0.5, roughness: 0.5,
@@ -1722,11 +1722,11 @@ var trainUnderMat = new THREE.MeshStandardMaterial({ color: 0x0a0f10, roughness:
   var col = new THREE.Color();
   var paneIdx = 0;
   var paneColors = [
-    [1.02, 0.66, 0.30],
-    [0.90, 0.54, 0.22],
-    [1.06, 0.76, 0.40],
-    [0.80, 0.48, 0.20],
-    [0.96, 0.60, 0.28]
+    [1.22, 0.70, 0.28],
+    [1.02, 0.56, 0.20],
+    [1.30, 0.82, 0.40],
+    [0.94, 0.50, 0.18],
+    [1.12, 0.64, 0.25]
   ];
   for (var c = 0; c < 3; c++) {
     var cx = carXs[c];
@@ -1873,7 +1873,7 @@ var coneMat = new THREE.MeshBasicMaterial({
 buildInstanced(new THREE.ConeGeometry(1.5, 4.4, 12, 1, true), coneMat, coneList);
 
 var poolMat = new THREE.MeshBasicMaterial({
-  map: poolTex, color: 0xffb35c, transparent: true, opacity: 0.46,
+  map: poolTex, color: 0xffb35c, transparent: true, opacity: 0.30,
   blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
 });
 buildInstanced(new THREE.PlaneGeometry(1, 1), poolMat, lampPoolList);
@@ -2237,7 +2237,7 @@ addSign(neonHotel, -14.0, 9.5, -18, 1.2, 5.6, Math.PI / 2, true, 2.3);
 addSign(neon24, 14.0, 9.5, -58, 1.2, 5.6, -Math.PI / 2, true, 3.4);
 
 var canopyMat = new THREE.MeshStandardMaterial({
-  color: 0x3a2a18, emissive: 0xffb35c, emissiveIntensity: 0.55, roughness: 0.7, metalness: 0.2
+  color: 0x2a1e12, emissive: 0xffb35c, emissiveIntensity: 0.30, roughness: 0.7, metalness: 0.2
 });
 var canopyList = [
   { x: -12.9, y: 4.72, z: 52 },
@@ -2718,14 +2718,14 @@ carTailPts.frustumCulled = false;
 scene.add(carTailPts);
 
 var carPoolMat = new THREE.MeshBasicMaterial({
-  map: poolTex, color: 0xffe2b0, transparent: true, opacity: 0.42,
+  map: poolTex, color: 0xe2c08c, transparent: true, opacity: 0.22,
   blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
 });
 var carPools = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), carPoolMat, movingCars.length);
 scene.add(carPools);
 
 var carConeMat = new THREE.MeshBasicMaterial({
-  map: coneTex, color: 0xffe2b0, transparent: true, opacity: 0.14,
+  map: coneTex, color: 0xffe2b0, transparent: true, opacity: 0.09,
   blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false
 });
 var carConeGeo = new THREE.ConeGeometry(1.1, 6, 8, 1, true);
