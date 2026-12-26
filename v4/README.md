@@ -38,7 +38,7 @@ A rain-soaked first-person noir city built with Three.js r147 — **v4 keeps eve
 ### Optimised for an NVIDIA GeForce MX110 (2 GB VRAM) and Android
 - No shadow maps, no SSR, no ray tracing; one `EffectComposer` pass chain (Render + UnrealBloom + Gamma).
 - DPR capped at 1.25 with adaptive drop under 25 fps.
-- New GLB models were optimised (PNG → JPG ≤ 768–1024 px, unused images stubbed, unused UV sets/tangents stripped, floating text nodes removed): `Cord812` 13.91 → **3.38 MB**, `NYStreetCorner` 9.57 → **7.98 MB**, `OldHouseFacade` 4.05 → **2.11 MB**, `FordModelA` 1.84 → **1.84 MB** (text node removed). v4 `site/` total ≈ **39.2 MB** (models 32.3 MB, textures 3.9 MB, vendor 0.75 MB).
+- New GLB models were optimised (PNG → JPG ≤ 768–1024 px, unused images stubbed, unused UV sets/tangents stripped, floating text nodes removed): `Cord812` 13.91 → **3.38 MB**, `NYStreetCorner` 9.57 → **7.98 MB**, `OldHouseFacade` 4.05 → **2.11 MB**, `FordModelA` 1.84 → **1.84 MB** (text node removed). v4 `site/` total ≈ **39.2 MB** (models 34.3 MB, textures 3.9 MB, vendor 0.75 MB).
 - Optional `Sidewalk8m.glb` (4.25 MB after optimise, 136k tris) was left out to stay inside the 30–42 MB budget.
 
 ## Controls
