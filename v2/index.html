@@ -630,7 +630,7 @@ var matCarGlass = new THREE.MeshStandardMaterial({
   color: 0x07141a, roughness: 0.12, metalness: 0.6, envMapIntensity: 0.7
 });
 var matTire = new THREE.MeshStandardMaterial({ color: 0x050607, roughness: 0.9, metalness: 0.1 });
-var matHeadlight = new THREE.MeshBasicMaterial({ color: 0xeedbb2 });
+var matHeadlight = new THREE.MeshBasicMaterial({ color: 0xd9c49c });
 var matTail = new THREE.MeshBasicMaterial({ color: 0xff2a1a });
 
 var matWarmPane = new THREE.MeshStandardMaterial({
@@ -2701,8 +2701,8 @@ var carHeadGeoPts = new THREE.BufferGeometry();
 var carHeadPos = new Float32Array(movingCars.length * 2 * 3);
 carHeadGeoPts.setAttribute('position', new THREE.BufferAttribute(carHeadPos, 3));
 var carHeadPts = new THREE.Points(carHeadGeoPts, new THREE.PointsMaterial({
-  map: haloTex, color: 0xffe4b4, size: 0.7, sizeAttenuation: true,
-  transparent: true, opacity: 0.48, blending: THREE.AdditiveBlending, depthWrite: false, fog: false
+  map: haloTex, color: 0xffe4b4, size: 0.55, sizeAttenuation: true,
+  transparent: true, opacity: 0.30, blending: THREE.AdditiveBlending, depthWrite: false, fog: false
 }));
 carHeadPts.frustumCulled = false;
 scene.add(carHeadPts);
@@ -2718,14 +2718,14 @@ carTailPts.frustumCulled = false;
 scene.add(carTailPts);
 
 var carPoolMat = new THREE.MeshBasicMaterial({
-  map: poolTex, color: 0xe2c08c, transparent: true, opacity: 0.22,
+  map: poolTex, color: 0xe2c08c, transparent: true, opacity: 0.14,
   blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
 });
 var carPools = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), carPoolMat, movingCars.length);
 scene.add(carPools);
 
 var carConeMat = new THREE.MeshBasicMaterial({
-  map: coneTex, color: 0xffe2b0, transparent: true, opacity: 0.09,
+  map: coneTex, color: 0xffe2b0, transparent: true, opacity: 0.06,
   blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false
 });
 var carConeGeo = new THREE.ConeGeometry(1.1, 6, 8, 1, true);
