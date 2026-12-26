@@ -271,16 +271,17 @@
     try {
       var groups = [];
       /* NOTE (integration fix): the Brownstone bbox includes a 9.28 x 12.86 m ground slab
-         while the brick building itself is 4.9 m wide x 10.7 m deep, its door wall at
-         local z = +4.87. Fronts must sit on x = +-13.85, so centre x = +- (13.85 + 4.87) = +-18.72
-         and the 5 rowhouses per side are spaced 4.95 m apart. y = 0 keeps the slab buried in the 0.15 m sidewalk. */
+         while the brick building itself is 4.9 m wide x 10.7 m deep: its main front wall sits at
+         local z = +3.57 (the stoop steps protrude to +4.89, the slab to +6.43). Fronts must sit on
+         x = +-13.85, so centre x = +- (13.85 + 3.57) = +-17.42 and the 5 rowhouses per side are
+         spaced 4.95 m apart. y = 0 keeps the slab buried in the 0.15 m sidewalk. */
       var westZ = [37.6, 42.55, 47.5, 52.45, 57.4];
       var eastZ = [39.0, 43.95, 48.9, 53.85, 58.8];
       var index = 0;
       var i;
 
       for (i = 0; i < westZ.length; i++) {
-        var gw = makeBrownstone(src, -18.72, westZ[i], Math.PI / 2, index);
+        var gw = makeBrownstone(src, -17.42, westZ[i], Math.PI / 2, index);
         if (gw) {
           groups.push(gw);
           addToScene(scene, gw);
@@ -298,7 +299,7 @@
       }
 
       for (i = 0; i < eastZ.length; i++) {
-        var ge = makeBrownstone(src, 18.72, eastZ[i], -Math.PI / 2, index);
+        var ge = makeBrownstone(src, 17.42, eastZ[i], -Math.PI / 2, index);
         if (ge) {
           groups.push(ge);
           addToScene(scene, ge);
