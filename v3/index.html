@@ -895,9 +895,9 @@ for (var si = 0; si < 6; si++) {
    BUILDINGS + 3D WINDOWS
    ============================================================ */
 /* z-ranges where the boulevard face is covered by real GLB buildings
-   (brownstones 40.4..87.0 west / 37.5..84.1 east; FacadeBrno -54.75..-37.25 west / -58.75..-41.25 east) */
-var glbCoverWest = [[40.4, 87.04], [-54.75, -37.25]];
-var glbCoverEast = [[37.5, 84.14], [-58.75, -41.25]];
+   (brownstones 35.1..59.9 west / 36.5..61.3 east; FacadeBrno -54.75..-37.25 west / -58.75..-41.25 east) */
+var glbCoverWest = [[35.1, 59.9], [-54.75, -37.25]];
+var glbCoverEast = [[36.5, 61.3], [-58.75, -41.25]];
 var landmarkRects = [
   { x0: 44, x1: 60, z0: -86, z1: -70 },
   { x0: -76, x1: -62, z0: -1, z1: 13 }
@@ -2106,8 +2106,7 @@ loadV3('umbrella', 'UmbrellaPerson.glb', function(src){
   if (!window.NoirV3 || !NoirV3.buildPerson) return;
   var defs = [
     { x: -10.9, z: 50.5, yaw: 0.25 },
-    { x: 11.3, z: 44.0, yaw: -0.45 },
-    { x: -11.4, z: 8.0, yaw: 1.15 }
+    { x: 11.3, z: 44.0, yaw: -0.45 }
   ];
   for (var pi = 0; pi < defs.length; pi++) {
     var p = NoirV3.buildPerson(src, { yaw: defs[pi].yaw });
@@ -2321,8 +2320,8 @@ var carHeadPos = new Float32Array(movingCars.length * 2 * 3);
 for (var chp = 0; chp < carHeadPos.length; chp += 3) carHeadPos[chp + 1] = -100;
 carHeadGeoPts.setAttribute('position', new THREE.BufferAttribute(carHeadPos, 3));
 var carHeadPts = new THREE.Points(carHeadGeoPts, new THREE.PointsMaterial({
-  map: haloTex, color: 0xffe4b4, size: 0.55, sizeAttenuation: true,
-  transparent: true, opacity: 0.30, blending: THREE.AdditiveBlending, depthWrite: false, fog: false
+  map: haloTex, color: 0xffe4b4, size: 0.40, sizeAttenuation: true,
+  transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false, fog: false
 }));
 carHeadPts.frustumCulled = false;
 scene.add(carHeadPts);
@@ -2332,14 +2331,14 @@ var carTailPos = new Float32Array(movingCars.length * 2 * 3);
 for (var ctp = 0; ctp < carTailPos.length; ctp += 3) carTailPos[ctp + 1] = -100;
 carTailGeoPts.setAttribute('position', new THREE.BufferAttribute(carTailPos, 3));
 var carTailPts = new THREE.Points(carTailGeoPts, new THREE.PointsMaterial({
-  map: haloTex, color: 0xff2a1a, size: 0.6, sizeAttenuation: true,
-  transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false, fog: false
+  map: haloTex, color: 0xff2a1a, size: 0.5, sizeAttenuation: true,
+  transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, depthWrite: false, fog: false
 }));
 carTailPts.frustumCulled = false;
 scene.add(carTailPts);
 
 var carPoolMat = new THREE.MeshBasicMaterial({
-  map: poolTex, color: 0xe2c08c, transparent: true, opacity: 0.14,
+  map: poolTex, color: 0xe2c08c, transparent: true, opacity: 0.09,
   blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
 });
 var carPools = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), carPoolMat, movingCars.length);
@@ -2347,7 +2346,7 @@ carPools.frustumCulled = false;
 scene.add(carPools);
 
 var carConeMat = new THREE.MeshBasicMaterial({
-  map: coneTex, color: 0xffe2b0, transparent: true, opacity: 0.06,
+  map: coneTex, color: 0xffe2b0, transparent: true, opacity: 0.03,
   blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false
 });
 var carConeGeo = new THREE.ConeGeometry(1.1, 6, 8, 1, true);

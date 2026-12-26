@@ -270,22 +270,26 @@
 
     try {
       var groups = [];
-      var westZ = [82.4, 73.06, 63.72, 54.38, 45.04];
-      var eastZ = [79.5, 70.16, 60.82, 51.48, 42.14];
+      /* NOTE (integration fix): the Brownstone bbox includes a 9.28 x 12.86 m ground slab
+         while the brick building itself is 4.9 m wide x 10.7 m deep, its door wall at
+         local z = +4.87. Fronts must sit on x = +-13.85, so centre x = +- (13.85 + 4.87) = +-18.72
+         and the 5 rowhouses per side are spaced 4.95 m apart. y = 0 keeps the slab buried in the 0.15 m sidewalk. */
+      var westZ = [37.6, 42.55, 47.5, 52.45, 57.4];
+      var eastZ = [39.0, 43.95, 48.9, 53.85, 58.8];
       var index = 0;
       var i;
 
       for (i = 0; i < westZ.length; i++) {
-        var gw = makeBrownstone(src, -20.275, westZ[i], Math.PI / 2, index);
+        var gw = makeBrownstone(src, -18.72, westZ[i], Math.PI / 2, index);
         if (gw) {
           groups.push(gw);
           addToScene(scene, gw);
           addBuildingCollider(
             addCollider,
             -27,
-            -13.6,
-            westZ[i] - 4.7,
-            westZ[i] + 4.7,
+            -13.7,
+            westZ[i] - 2.55,
+            westZ[i] + 2.55,
             0,
             12.05
           );
@@ -294,16 +298,16 @@
       }
 
       for (i = 0; i < eastZ.length; i++) {
-        var ge = makeBrownstone(src, 20.275, eastZ[i], -Math.PI / 2, index);
+        var ge = makeBrownstone(src, 18.72, eastZ[i], -Math.PI / 2, index);
         if (ge) {
           groups.push(ge);
           addToScene(scene, ge);
           addBuildingCollider(
             addCollider,
-            13.6,
+            13.7,
             27,
-            eastZ[i] - 4.7,
-            eastZ[i] + 4.7,
+            eastZ[i] - 2.55,
+            eastZ[i] + 2.55,
             0,
             12.05
           );
@@ -362,11 +366,15 @@
 
     try {
       var groups = [];
+      /* NOTE (integration fix): TenementDoors faces +x (not +z): its wall sits at local
+         x = -1.26 after centring and the tiled apron runs 2.55 m out toward the street.
+         East doors therefore use yaw = PI (door faces -x / the street), west doors yaw = 0;
+         wall plane lands on x = +-14.0, apron over the sidewalk; y = 0.13 sits on the sidewalk top. */
       var defs = [
-        { x: 15.90, z: 16.2, yaw: -Math.PI / 2 },
-        { x: 15.90, z: -4.5, yaw: -Math.PI / 2 },
-        { x: -15.90, z: 3.5, yaw: Math.PI / 2 },
-        { x: -15.90, z: 17.5, yaw: Math.PI / 2 }
+        { x: 12.74, y: 0.13, z: 16.2, yaw: Math.PI },
+        { x: 12.74, y: 0.13, z: -4.5, yaw: Math.PI },
+        { x: -12.74, y: 0.13, z: 3.5, yaw: 0 },
+        { x: -12.74, y: 0.13, z: 17.5, yaw: 0 }
       ];
       var i;
 
@@ -381,10 +389,11 @@
           setMatProps(mat, 0.85, undefined, 0.2);
         });
 
-        var res = normalize(g, { height: 4.2, yaw: defs[i].yaw });
+        var res = normalize(g, { height: 3.5, yaw: defs[i].yaw });
         if (!res) continue;
 
         g.position.x += defs[i].x;
+        g.position.y += defs[i].y;
         g.position.z += defs[i].z;
         g.updateMatrixWorld(true);
 
@@ -500,7 +509,7 @@
       addTris(car);
 
       var headMat = new THREE.MeshBasicMaterial();
-      headMat.color.setRGB(2.3, 1.65, 0.95);
+      headMat.color.setRGB(1.9, 1.35, 0.78);
 
       var headGeo = new THREE.SphereGeometry(0.085, 12, 8);
       var headX = [-0.77, 0.77];
@@ -538,10 +547,18 @@
 
         var signGeo = new THREE.PlaneGeometry(0.62, 0.20);
         var sign = new THREE.Mesh(signGeo, signMat);
-        sign.position.set(0, 1.72, -0.30);
+        sign.position.set(0, 1.72, -0.296);
         sign.castShadow = false;
         sign.receiveShadow = false;
         group.add(sign);
+        /* second face so TAXI reads correctly from both ends of the cab */
+        signMat.side = THREE.FrontSide;
+        var signB = new THREE.Mesh(signGeo, signMat);
+        signB.position.set(0, 1.72, -0.304);
+        signB.rotation.y = Math.PI;
+        signB.castShadow = false;
+        signB.receiveShadow = false;
+        group.add(signB);
       }
 
       return group;
