@@ -614,8 +614,8 @@ var matDark = new THREE.MeshStandardMaterial({
   emissive: 0x030607, emissiveIntensity: 0.4
 });
 var matUmbrella = new THREE.MeshStandardMaterial({
-  color: 0x060c0e, roughness: 0.55, metalness: 0.2, side: THREE.DoubleSide,
-  emissive: 0x030607, emissiveIntensity: 0.35, envMapIntensity: 1.0
+  color: 0x060c0e, roughness: 0.82, metalness: 0.12, side: THREE.DoubleSide,
+  emissive: 0x030607, emissiveIntensity: 0.2, envMapIntensity: 0.3
 });
 var matWater = new THREE.MeshStandardMaterial({ color: 0x1a1c1a, roughness: 0.9, metalness: 0.2 });
 var matGlass = new THREE.MeshStandardMaterial({
@@ -1688,8 +1688,8 @@ train.position.set(-20, 0, VZ);
 scene.add(train);
 
 var trainBodyMat = new THREE.MeshStandardMaterial({
-  color: 0x0d1714, metalness: 0.25, roughness: 0.68,
-  emissive: 0x050c0a, emissiveIntensity: 0.2, envMapIntensity: 0.18
+  color: 0x0b1210, metalness: 0.22, roughness: 0.72,
+  emissive: 0x040908, emissiveIntensity: 0.15, envMapIntensity: 0.12
 });
 var trainRoofMat = new THREE.MeshStandardMaterial({
   color: 0x101c1a, metalness: 0.5, roughness: 0.5,
@@ -1722,11 +1722,11 @@ var trainUnderMat = new THREE.MeshStandardMaterial({ color: 0x0a0f10, roughness:
   var col = new THREE.Color();
   var paneIdx = 0;
   var paneColors = [
-    [1.22, 0.70, 0.28],
-    [1.02, 0.56, 0.20],
-    [1.30, 0.82, 0.40],
-    [0.94, 0.50, 0.18],
-    [1.12, 0.64, 0.25]
+    [1.38, 0.64, 0.18],
+    [1.10, 0.48, 0.12],
+    [1.50, 0.78, 0.28],
+    [1.00, 0.44, 0.11],
+    [1.24, 0.56, 0.16]
   ];
   for (var c = 0; c < 3; c++) {
     var cx = carXs[c];
@@ -1782,17 +1782,17 @@ var trainUnderMat = new THREE.MeshStandardMaterial({ color: 0x0a0f10, roughness:
   train.add(headCone);
 
   var headMat = new THREE.SpriteMaterial({
-    map: haloTex, color: 0xfff2d0, transparent: true, opacity: 0.9,
+    map: haloTex, color: 0xfff2d0, transparent: true, opacity: 0.55,
     blending: THREE.AdditiveBlending, depthWrite: false, fog: false
   });
   var tailMat = new THREE.SpriteMaterial({
-    map: haloTex, color: 0xff2a1a, transparent: true, opacity: 0.85,
+    map: haloTex, color: 0xff2a1a, transparent: true, opacity: 0.55,
     blending: THREE.AdditiveBlending, depthWrite: false, fog: false
   });
   for (var hs = -1; hs <= 1; hs += 2) {
     var h1 = new THREE.Sprite(headMat);
     h1.position.set(10.4, 8.9, hs * 0.7);
-    h1.scale.set(2.8, 2.8, 1);
+    h1.scale.set(1.9, 1.9, 1);
     train.add(h1);
     var t1 = new THREE.Sprite(tailMat);
     t1.position.set(-10.4, 8.9, hs * 0.7);
@@ -1873,7 +1873,7 @@ var coneMat = new THREE.MeshBasicMaterial({
 buildInstanced(new THREE.ConeGeometry(1.5, 4.4, 12, 1, true), coneMat, coneList);
 
 var poolMat = new THREE.MeshBasicMaterial({
-  map: poolTex, color: 0xffb35c, transparent: true, opacity: 0.30,
+  map: poolTex, color: 0xe6a250, transparent: true, opacity: 0.16,
   blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
 });
 buildInstanced(new THREE.PlaneGeometry(1, 1), poolMat, lampPoolList);
@@ -1901,9 +1901,9 @@ function makeLampPoints(arr, tex, size, color, opacity){
   scene.add(pts);
   return geo;
 }
-var lampHaloGeo = makeLampPoints(lampHaloPos, haloTex, 4.2, 0xffb35c, 0.58);
-var lampCoreGeo = makeLampPoints(lampCorePos, coreTex, 1.25, 0xfff0d0, 0.82);
-var lampStreakGeo = makeLampPoints(lampStreakPos, streakTex, 8.8, 0xffb35c, 0.38);
+var lampHaloGeo = makeLampPoints(lampHaloPos, haloTex, 2.6, 0xffb35c, 0.36);
+var lampCoreGeo = makeLampPoints(lampCorePos, coreTex, 1.0, 0xfff0d0, 0.66);
+var lampStreakGeo = makeLampPoints(lampStreakPos, streakTex, 6.2, 0xffb35c, 0.24);
 
 function updateLampPointPositions(lamp){
   var i3 = lamp.index * 3;
@@ -1957,7 +1957,7 @@ for (var lld = 0; lld < lampLightDefs.length; lld++) {
   for (var lpi3 = 0; lpi3 < lampPositions.length; lpi3++) {
     var lamp = lampPositions[lpi3];
     if (Math.abs(lamp.x - def.x) < 0.01 && Math.abs(lamp.z - def.z) < 0.01) {
-      var pl = new THREE.PointLight(0xffb469, 8.5, 28, 2);
+      var pl = new THREE.PointLight(0xffb469, 6.2, 28, 2);
       pl.position.set(lamp.x + lamp.dir * 0.62, lamp.topY, lamp.z);
       scene.add(pl);
       lamp.light = pl;
@@ -2355,8 +2355,8 @@ var umbrellaShaftCurve = new THREE.CatmullRomCurve3([
 var umbrellaShaftGeo = new THREE.TubeGeometry(umbrellaShaftCurve, 16, 0.018, 5, false);
 
 var matCoat = new THREE.MeshStandardMaterial({
-  color: 0x0a1214, roughness: 0.55, metalness: 0.15, envMapIntensity: 1.0,
-  emissive: 0x07141a, emissiveIntensity: 0.5
+  color: 0x0a1214, roughness: 0.82, metalness: 0.1, envMapIntensity: 0.3,
+  emissive: 0x03080a, emissiveIntensity: 0.25
 });
 var matUmbrellaRib = new THREE.MeshStandardMaterial({
   color: 0x1a2226, roughness: 0.4, metalness: 0.8, envMapIntensity: 1.2
@@ -2701,8 +2701,8 @@ var carHeadGeoPts = new THREE.BufferGeometry();
 var carHeadPos = new Float32Array(movingCars.length * 2 * 3);
 carHeadGeoPts.setAttribute('position', new THREE.BufferAttribute(carHeadPos, 3));
 var carHeadPts = new THREE.Points(carHeadGeoPts, new THREE.PointsMaterial({
-  map: haloTex, color: 0xfff2d0, size: 1.4, sizeAttenuation: true,
-  transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, fog: false
+  map: haloTex, color: 0xffe4b4, size: 0.7, sizeAttenuation: true,
+  transparent: true, opacity: 0.48, blending: THREE.AdditiveBlending, depthWrite: false, fog: false
 }));
 carHeadPts.frustumCulled = false;
 scene.add(carHeadPts);
@@ -2711,8 +2711,8 @@ var carTailGeoPts = new THREE.BufferGeometry();
 var carTailPos = new Float32Array(movingCars.length * 2 * 3);
 carTailGeoPts.setAttribute('position', new THREE.BufferAttribute(carTailPos, 3));
 var carTailPts = new THREE.Points(carTailGeoPts, new THREE.PointsMaterial({
-  map: haloTex, color: 0xff2a1a, size: 0.95, sizeAttenuation: true,
-  transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, fog: false
+  map: haloTex, color: 0xff2a1a, size: 0.6, sizeAttenuation: true,
+  transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false, fog: false
 }));
 carTailPts.frustumCulled = false;
 scene.add(carTailPts);
