@@ -293,7 +293,7 @@
           height: (typeof def.height === 'number' && def.height > 0) ? def.height : 17.6,
           yaw: def.yaw || 0
         });
-        if (def.stretchZ) g.scale.z *= def.stretchZ;
+        if (def.stretchZ) g.scale.x *= def.stretchZ; // local X = width along the street after yaw
         finalPlace(g, def);
         groups.push(g);
       } catch (e) {
