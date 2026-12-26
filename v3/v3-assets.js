@@ -328,8 +328,8 @@
     try {
       var groups = [];
       var defs = [
-        { x: -14.80, z: -46, yaw: Math.PI / 2 },
-        { x: 14.80, z: -50, yaw: -Math.PI / 2 }
+        { x: -13.90, z: -46, yaw: Math.PI / 2 },
+        { x: 13.90, z: -50, yaw: -Math.PI / 2 }
       ];
       var i;
 
@@ -510,7 +510,7 @@
       addTris(car);
 
       var headMat = new THREE.MeshBasicMaterial();
-      headMat.color.setRGB(1.9, 1.35, 0.78);
+      headMat.color.setRGB(1.5, 1.05, 0.55);
 
       var headGeo = new THREE.SphereGeometry(0.085, 12, 8);
       var headX = [-0.77, 0.77];
@@ -579,9 +579,11 @@
 
       cloneMaterials(carModel, function (mat) {
         if (mat.name === 'Train') {
-          mat.emissiveIntensity = 2.2;
+          mat.emissiveIntensity = 1.6;
         }
-        mat.envMapIntensity = 0.5;
+        mat.envMapIntensity = 0.45;
+        /* night-tone the daylight silver body so the amber windows read warm */
+        multiplyMatColor(mat, 0.72, 0.72, 0.72);
       });
 
       var res = normalize(carModel, { height: 3.526, yaw: 0 });
@@ -593,7 +595,7 @@
 
       addTris(carModel);
 
-      var winGeo = new THREE.PlaneGeometry(1.55, 0.72);
+      var winGeo = new THREE.PlaneGeometry(1.55, 0.62);
       var variations = [0.94, 1.06, 0.98, 1.02, 0.92, 1.08];
       var sides = [
         { x: 1.435, ry: Math.PI / 2 },
@@ -609,10 +611,10 @@
           var v = variations[idx % variations.length];
 
           var winMat = new THREE.MeshBasicMaterial();
-          winMat.color.setRGB(1.55 * v, 0.82 * v, 0.28 * v);
+          winMat.color.setRGB(1.05 * v, 0.46 * v, 0.12 * v);
 
           var win = new THREE.Mesh(winGeo, winMat);
-          win.position.set(sides[s].x, 2.48, CAR_WINDOWS_Z[zi]);
+          win.position.set(sides[s].x, 2.28, CAR_WINDOWS_Z[zi]);
           win.rotation.y = sides[s].ry;
           win.castShadow = false;
           win.receiveShadow = false;
