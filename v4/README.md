@@ -20,15 +20,16 @@ A rain-soaked first-person noir city built with Three.js r147 — **v4 keeps eve
 
 **Architecture (real GLBs)**
 - **Brownstone rows extended** from 5 to **7 houses per side** (west z 37.6–67.3, east z 39.0–68.7).
-- **Facade Brno** expanded to 5 placements: the two far facades, **two mid-boulevard facades** replacing flat box walls, and **two tall (27 m) upper-storey facades set behind/above the brownstone rows** so sculpted 5-storey windows rise above the rowhouses instead of plain boxes.
+- **Facade Brno** expanded from 2 to 5 placements: the far west facade (z −46), **two mid-boulevard facades** (west z 12.2, east z 6.0) replacing flat box walls, and **two tall (27 m) upper-storey facades raised above the brownstone roofs** (y 12.15, z 52.3 / 53.8) so sculpted 5-storey windows rise above the rowhouses instead of plain boxes.
 - **Old House Facade** (`OldHouseFacade.glb`, 3dhdscan) — weathered 2-window house wall with a wooden door at street level (x ±13.95, z −10 / −14).
-- **NY Street Corner** (`NYStreetCorner.glb`, 1manscan) — authentic NYC photogrammetry corner at the north-east corner of the z = −28 cross street.
+- **NY Street Corner** (`NYStreetCorner.glb`, 1manscan) — authentic NYC photogrammetry corner at the north-east corner of the z = −28 cross street, replacing the east far box facade.
 - **Tenement doors** kept from v3.
 
 **Vehicles**
 - **Cord 812** (`Cord812.glb`, 1936 sculpted sedan): 1 moving (deep red) + 1 parked.
 - **Ford Model A** (`FordModelA.glb`, 1928): 1 moving yellow cab + 1 parked; the floating "Ford Model A" 3D text mesh was deleted from the GLB.
 - **Cadillac 1953** kept: 3 moving (2 taxis) + 1 parked.
+- Headlight/taillight halo sprites toned down so lamp glow no longer floats as bright orbs.
 - **Taxi paint is now body-only**: the Cadillac uses a generated paint-mask texture (`assets/textures/cadillac_taxi_mask.jpg`) sampled in an `onBeforeCompile` fragment shader so only the paint panels turn yellow — chrome bumpers, glass, tyres and interior keep their materials. Cord/Ford cab clones tint only their `red_paint` / `body_1` body materials.
 
 **R142 subway**
