@@ -9,6 +9,17 @@ A rain-soaked first-person noir city rebuilt on **Three.js r188** (classic `WebG
 - **v2 (PBR + Bloom):** https://efi-erfan.github.io/noir-city-3d/v2/
 - **v1 (original):** https://efi-erfan.github.io/noir-city-3d/
 
+### Live QA (headless Chrome 1920×993, live GitHub Pages `v6/?rev=3`)
+
+- **`errors: 0`**, `v4Failed: 0`, `v4Loaded: 10`, `modelsLoaded: 14`, `texturesLoaded: 21`, all `carAssets` true, colliders 90.
+- **Three.js `REVISION 188`**, `outputPass: true`, `gradePass: true`, `atmosphere: true`, `reflectionTarget: 384`, `shadowMap: 1024`, `reflectionTagged: 388` layer-2 objects (includes 13 lights).
+- **Spawn view (HIGH, reflections ON):** ≈ **1,080–1,130 draw calls / ≈ 2.00 M triangles** per frame (incl. main pass + 1024² shadow pass + 384² reflection pass + bloom/grade quads) vs **v5 1,355 / 3,931,645** → **≈ -18 % draw calls, ≈ -49 % triangles**.
+  - Reflections **OFF**: **726 draw calls / 1,148,037 triangles** (the planar pass alone costs ≈ 350 draw calls / ≈ 0.85 M tris in this view; v5's 512² full-scene pass cost ≈ 760 calls / ≈ 2.1 M tris).
+  - **PERF: LOW (MX110)** verified: `reflectionTarget 256`, `shadowMap 512`, reflection throttle 1:2, DPR cap 1.0, bloom 0.30 / 0.95 — sampled frame 722 calls / 1.14 M tris.
+  - `REFLECTIONS: OFF/ON` and `PERF: HIGH/LOW` pills verified through their click handlers and `__noir.setReflections/setPerf`.
+- **Size:** `v6/` total **10.67 MB (10,674,903 B) / 41 files** vs `v5/` **39.25 MB / 52 files** (**-72.8 %**): models 34.33 → 6.93 MB, external textures 3.96 → 2.59 MB, vendor 0.84 MB (single r188 bundle), code ~0.22 MB.
+- Screenshots: `downloads/noir-city-v6-spawn.png`, `downloads/noir-city-v6-train.png`, `downloads/noir-city-v6-walk.png` (1280×720 crops of live 1920×993 captures; full originals in `browser/v6-final-*-full-2026-12-29-*.png`).
+
 ### What is new in v6 (vs v5)
 
 **1. Engine upgrade r147 → r188 (vendored, no CDN)**
