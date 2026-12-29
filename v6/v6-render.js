@@ -166,7 +166,7 @@
       var clipBias = (opts.clipBias !== undefined) ? opts.clipBias : 0.003;
       var planeY = (opts.planeY !== undefined) ? opts.planeY : 0.012;
       var reflLayer = (opts.layer !== undefined) ? opts.layer : 2;
-      var reflFar = (opts.far !== undefined) ? opts.far : 160;
+      var reflFar = (opts.far !== undefined) ? opts.far : 115;
       var throttle = (opts.throttle !== undefined) ? opts.throttle : 1;
       var mainCamera = opts.camera || null;
 
@@ -298,6 +298,7 @@
       opts = opts || {};
       var layer = (opts.layer !== undefined) ? opts.layer : 2;
       var minRadius = (opts.minRadius !== undefined) ? opts.minRadius : 1.25;
+      var forcedMinRadius = (opts.forcedMinRadius !== undefined) ? opts.forcedMinRadius : 0.65;
       var stats = { tagged: 0, meshes: 0, skipped: 0 };
       var tmpScale = new THREE.Vector3();
       var _v = new THREE.Vector3();
@@ -308,40 +309,63 @@
         if (o === scene) return;
         if (isFlaggedUp(o, 'noirNoReflect')) { stats.skipped++; return; }
 
+        /* lights must share the reflection layer or the reflection pass renders unlit */
+        if (o.isLight) {
+          if (!o.layers.isEnabled(layer)) { o.layers.enable(layer); stats.tagged++; }
+          return;
+        }
+
         var include = false;
         var forced = isFlaggedUp(o, 'noirReflect');
 
         if (o.isMesh) {
           stats.meshes++;
-          if (forced) {
-            include = true;
-          } else if (o.isInstancedMesh) {
-            var imMat = o.material;
-            var additive = !!(imMat && (imMat.blending === THREE.AdditiveBlending));
-            include = (o.count >= 4) && !additive;
-          } else if (o.isPoints || o.isLine || o.isSprite) {
-            include = false;
-          } else {
-            try {
-              var geo = o.geometry;
-              if (geo) {
-                if (!geo.boundingSphere) geo.computeBoundingSphere();
-                if (geo.boundingSphere) {
-                  var sx = Math.hypot(o.matrixWorld.elements[0], o.matrixWorld.elements[1], o.matrixWorld.elements[2]);
-                  var sy = Math.hypot(o.matrixWorld.elements[4], o.matrixWorld.elements[5], o.matrixWorld.elements[6]);
-                  var sz = Math.hypot(o.matrixWorld.elements[8], o.matrixWorld.elements[9], o.matrixWorld.elements[10]);
-                  var ws = Math.max(sx, sy, sz);
-                  var wr = geo.boundingSphere.radius * ws;
-                  if (wr >= minRadius) include = true;
-                }
+          var wr = 0;
+          try {
+            var geo = o.geometry;
+            if (geo) {
+              if (!geo.boundingSphere) geo.computeBoundingSphere();
+              if (geo.boundingSphere) {
+                var el = o.matrixWorld.elements;
+                var sx = Math.hypot(el[0], el[1], el[2]);
+                var sy = Math.hypot(el[4], el[5], el[6]);
+                var sz = Math.hypot(el[8], el[9], el[10]);
+                wr = geo.boundingSphere.radius * Math.max(sx, sy, sz);
               }
-            } catch (eR) {}
+            }
+          } catch (eR) {}
+
+          var mat = o.material;
+          var glowMat = false;
+          try {
+            if (mat) {
+              if (Array.isArray(mat)) {
+                for (var mi = 0; mi < mat.length; mi++) {
+                  var mm = mat[mi];
+                  if (mm && (mm.isMeshBasicMaterial || (mm.emissive && (mm.emissive.r + mm.emissive.g + mm.emissive.b) > 0.15))) { glowMat = true; break; }
+                }
+              } else if (mat.isMeshBasicMaterial || (mat.emissive && (mat.emissive.r + mat.emissive.g + mat.emissive.b) > 0.15)) {
+                glowMat = true;
+              }
+            }
+          } catch (eMat) {}
+
+          if (o.isInstancedMesh) {
+            if (forced) include = true;
+            else {
+              var additive = !!(mat && (mat.blending === THREE.AdditiveBlending));
+              include = (o.count >= 4) && !additive;
+            }
+          } else if (forced) {
+            /* inside hero groups (cars, persons, train): keep only substantial
+               parts + glowing light/sign meshes, skip the dozens of tiny bits */
+            include = (wr >= forcedMinRadius) || glowMat;
+          } else {
+            include = (wr >= minRadius);
           }
         } else if (o.isSprite) {
           include = forced || Math.max(o.scale.x, o.scale.y, o.scale.z) >= 1.4;
-        } else if (o.isPoints) {
-          include = forced;
-        } else if (o.isInstancedMesh) {
+        } else if (o.isPoints || o.isLine) {
           include = forced;
         }
 
@@ -785,7 +809,7 @@
       'uVignette': { value: 0.22 },
       'uGrain': { value: 0.024 },
       'uSaturation': { value: 1.06 },
-      'uCA': { value: 0.0009 },
+      'uCA': { value: 0.00065 },
       'uResolution': { value: new THREE.Vector2(1920, 1080) }
     },
 

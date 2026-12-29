@@ -202,11 +202,11 @@ var camera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHei
 camera.rotation.order = 'YXZ';
 camera.position.set(0, 1.7, 62);
 
-var hemi = new THREE.HemisphereLight(0x27475f, 0x120a06, 1.13); /* r188 physical lights: r147 legacy intensity x PI */
+var hemi = new THREE.HemisphereLight(0x27475f, 0x120a06, 1.35); /* r188 physical lights: r147 legacy intensity x PI */
 scene.add(hemi);
-var ambient = new THREE.AmbientLight(0x182630, 0.47);
+var ambient = new THREE.AmbientLight(0x182630, 0.62);
 scene.add(ambient);
-var moon = new THREE.DirectionalLight(0xa8cbe0, 1.38);
+var moon = new THREE.DirectionalLight(0xa8cbe0, 1.55);
 moon.position.set(-38, 58, 20);
 scene.add(moon);
 
@@ -3268,7 +3268,7 @@ try {
       clipBias: 0.003,
       planeY: 0.012,
       layer: 2,
-      far: 160,
+      far: 115,
       throttle: 1
     });
 
@@ -3372,7 +3372,7 @@ try {
     setReflections(true);
     applyPerfMode('HIGH');
     /* initial reflection-layer tagging; animate() refreshes it as GLBs arrive */
-    NoirV6.tagReflectionLayer(scene, { layer: 2, minRadius: 1.25 });
+    v6State.reflectionTagged = NoirV6.tagReflectionLayer(scene, { layer: 2, minRadius: 1.25, forcedMinRadius: 0.65 }) || 0;
   }
 } catch(e){ window.__noirErrs.push('v6 init: ' + (e && e.message ? e.message : e)); }
 
@@ -3555,7 +3555,7 @@ function animate(){
   if (window.NoirV6 && frames % 30 === 0) {
     if (window.__noirSceneSig !== scene.children.length) {
       window.__noirSceneSig = scene.children.length;
-      var _tagCount = NoirV6.tagReflectionLayer(scene, { layer: 2, minRadius: 1.25 });
+      var _tagCount = NoirV6.tagReflectionLayer(scene, { layer: 2, minRadius: 1.25, forcedMinRadius: 0.65 });
       if (_tagCount > 0) v6State.reflectionTagged = (v6State.reflectionTagged || 0) + _tagCount;
     }
   }
