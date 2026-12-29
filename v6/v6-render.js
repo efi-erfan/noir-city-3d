@@ -785,7 +785,7 @@
       'uVignette': { value: 0.22 },
       'uGrain': { value: 0.024 },
       'uSaturation': { value: 1.06 },
-      'uCA': { value: 0.0012 },
+      'uCA': { value: 0.0009 },
       'uResolution': { value: new THREE.Vector2(1920, 1080) }
     },
 
